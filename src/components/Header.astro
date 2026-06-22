@@ -78,14 +78,6 @@ const isActive = (path: string) => {
       >
         <li class="col-span-2">
           <a
-            href={getRelativeLocaleUrl(locale, "links")}
-            class:list={{ "active-nav": isActive("/links") }}
-          >
-            Links
-          </a>
-        </li>
-        <li class="col-span-2">
-          <a
             href={getRelativeLocaleUrl(locale, "tags")}
             class:list={{ "active-nav": isActive("/tags") }}
           >
@@ -155,9 +147,9 @@ const isActive = (path: string) => {
                 aria-label="auto"
                 aria-live="polite"
               >
-                <IconSunHigh class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all pref-light:scale-100 pref-light:rotate-0" />
-                <IconMoon class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 -rotate-90 transition-all pref-dark:scale-100 pref-dark:rotate-0" />
-                <IconAutoTheme class="absolute top-[50%] left-[50%] translate-[-50%] scale-0 transition-all pref-auto:scale-100" />
+                <IconSunHigh class="pref-light:scale-100 pref-light:rotate-0 absolute top-[50%] left-[50%] translate-[-50%] scale-0 rotate-90 transition-all" />
+                <IconMoon class="pref-dark:scale-100 pref-dark:rotate-0 absolute top-[50%] left-[50%] translate-[-50%] scale-0 -rotate-90 transition-all" />
+                <IconAutoTheme class="pref-auto:scale-100 absolute top-[50%] left-[50%] translate-[-50%] scale-0 transition-all" />
               </button>
             </li>
           )
