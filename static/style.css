@@ -1,42 +1,8 @@
-/* Each extended subset holds the remaining GB 2312 level-one characters. */
 @font-face {
-  font-family: "Maple Mono CN";
-  src: local("MapleMono-CN-Regular"), url("/fonts/maple-mono-cn.woff2") format("woff2");
+  font-family: "Google Sans Code";
+  src: url("/fonts/google-sans-code.woff2") format("woff2");
+  font-weight: 300 800;
   font-display: swap;
-}
-
-@font-face {
-  font-family: "Maple Mono CN";
-  src: local("MapleMono-CN-SemiBold"), url("/fonts/maple-mono-cn-semibold.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Maple Mono CN Extended";
-  src: url("/fonts/maple-mono-cn-extended.woff2") format("woff2");
-  font-display: swap;
-  unicode-range: U+4E00-9FFF;
-}
-
-@font-face {
-  font-family: "Sarasa Gothic SC";
-  src: local("Sarasa-Gothic-SC-Regular"), url("/fonts/sarasa-gothic-sc.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sarasa Gothic SC";
-  src: local("Sarasa-Gothic-SC-Bold"), url("/fonts/sarasa-gothic-sc-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sarasa Gothic SC Extended";
-  src: url("/fonts/sarasa-gothic-sc-extended.woff2") format("woff2");
-  font-display: swap;
-  unicode-range: U+4E00-9FFF;
 }
 
 :root {
@@ -45,8 +11,8 @@
   --foreground: light-dark(#404040, #bcbcbc);
   --accent: light-dark(#0a0a0a, #fafafa);
   --blue: light-dark(#4069a5, #89b4e8);
-  --mono: "Maple Mono CN", "Maple Mono CN Extended", monospace;
-  --sans: "Sarasa Gothic SC", "Sarasa Gothic SC Extended", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "Google Sans Code", monospace;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
   --muted: light-dark(#f2f2f2, #262626);
   --secondary: light-dark(#707070, #a0a0a0);
   --border: light-dark(#00000029, #ffffff29);
@@ -253,8 +219,9 @@ pre {
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  [data-prose="pending"] :is(#article, #article ~ :is(hr, .tags, .adjacent)) { transform: translateY(8px); }
-  :is(#article, #article ~ :is(hr, .tags, .adjacent)) { transition: opacity .24s ease-out, transform .24s ease-out; }
+  [data-prose="pending"] #article { transform: translateY(8px); will-change: opacity, transform; }
+  #article { transition: opacity .24s ease-out, transform .24s ease-out; }
+  #article ~ :is(hr, .tags, .adjacent) { transition: opacity .24s ease-out; }
   #menu-btn svg, #theme-btn svg { transition: transform .18s; }
   #top { transition: opacity .5s, translate .5s, visibility .5s; }
   #top:not(.visible) { opacity: 0; translate: 0 3.5rem; }

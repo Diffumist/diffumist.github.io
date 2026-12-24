@@ -40,7 +40,11 @@
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
   </script>
   <link rel="stylesheet" href="/style.css">
-  {% block head %}{% endblock %}
+  <link rel="preload" href="/fonts/google-sans-code.woff2" as="font" type="font/woff2" crossorigin>
+  {% block head %}
+  <link rel="prefetch" href="/tiqian/styles.css" as="style">
+  <link rel="prefetch" href="/tiqian/tiqian.js" as="script">
+  {% endblock %}
   <script src="/site.js" defer></script>
   <script type="speculationrules">
     {

@@ -16,7 +16,24 @@
 {% endblock %}
 {% block head %}
   <link rel="stylesheet" href="/tiqian/styles.css">
-  <script>document.documentElement.dataset.prose = "pending";</script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.dataset.prose = "pending";
+      let timer;
+      const reveal = () => {
+        clearTimeout(timer);
+        requestAnimationFrame(() => delete root.dataset.prose);
+      };
+      const arm = () => {
+        if (!root.dataset.prose || timer) return;
+        timer = setTimeout(reveal, 1500);
+      };
+      document.addEventListener("tiqian:ready", reveal, { once: true });
+      if (document.hidden) document.addEventListener("visibilitychange", arm, { once: true });
+      if (!document.hidden) arm();
+    })();
+  </script>
   <script type="module" src="/tiqian/tiqian.js"></script>
 {% endblock %}
 {% block content %}
