@@ -1,8 +1,42 @@
+/* Each extended subset holds the remaining GB 2312 level-one characters. */
 @font-face {
-  font-family: "Google Sans Code";
-  src: url("/fonts/google-sans-code.woff2") format("woff2");
-  font-weight: 300 800;
+  font-family: "Maple Mono CN";
+  src: local("MapleMono-CN-Regular"), url("/fonts/maple-mono-cn.woff2") format("woff2");
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Maple Mono CN";
+  src: local("MapleMono-CN-SemiBold"), url("/fonts/maple-mono-cn-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Maple Mono CN Extended";
+  src: url("/fonts/maple-mono-cn-extended.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+4E00-9FFF;
+}
+
+@font-face {
+  font-family: "Sarasa Gothic SC";
+  src: local("Sarasa-Gothic-SC-Regular"), url("/fonts/sarasa-gothic-sc.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sarasa Gothic SC";
+  src: local("Sarasa-Gothic-SC-Bold"), url("/fonts/sarasa-gothic-sc-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sarasa Gothic SC Extended";
+  src: url("/fonts/sarasa-gothic-sc-extended.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+4E00-9FFF;
 }
 
 :root {
@@ -11,7 +45,8 @@
   --foreground: light-dark(#404040, #bcbcbc);
   --accent: light-dark(#0a0a0a, #fafafa);
   --blue: light-dark(#4069a5, #89b4e8);
-  --mono: "Google Sans Code", monospace;
+  --mono: "Maple Mono CN", "Maple Mono CN Extended", monospace;
+  --sans: "Sarasa Gothic SC", "Sarasa Gothic SC Extended", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
   --muted: light-dark(#f2f2f2, #262626);
   --secondary: light-dark(#707070, #a0a0a0);
   --border: light-dark(#00000029, #ffffff29);
@@ -76,13 +111,17 @@ header { padding: 1.5rem 0; border-bottom: 1px solid var(--border); }
 .brand { font-weight: 600; font-size: 1.5rem; line-height: 1; padding: .25rem 0; }
 #menu a { padding: .25rem .5rem; font-weight: 500; }
 #menu [aria-current] { text-decoration: underline wavy 2px; text-underline-offset: 8px; }
-#theme-btn { width: 2rem; height: 2rem; }
-#menu-btn, #theme-btn svg,
+#menu-btn { display: none; }
+#theme-btn { display: grid; width: 2rem; height: 2rem; }
+#menu-btn svg, #theme-btn svg { grid-area: 1 / 1; }
 #menu-btn[aria-expanded="false"] svg:last-child,
-#menu-btn[aria-expanded="true"] svg:first-child { display: none; }
+#menu-btn[aria-expanded="true"] svg:first-child,
+#theme-btn svg { transform: rotate(90deg) scale(0); }
+#theme-btn svg:first-child { transform: scale(0); }
+#theme-btn svg:last-child { transform: rotate(-90deg) scale(0); }
 [data-theme="auto"] #theme-btn svg:first-child,
 [data-theme="light"] #theme-btn svg:nth-child(2),
-[data-theme="dark"] #theme-btn svg:last-child { display: block; }
+[data-theme="dark"] #theme-btn svg:last-child { transform: none; }
 
 footer {
   display: flex;
@@ -99,7 +138,7 @@ main { flex: 1; padding: 2rem 0; }
 .crumbs { margin-bottom: .25rem; font-weight: 300; opacity: .8; }
 h1 { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; }
 .cards, .tags { padding: 0; list-style: none; }
-.cards, .prose, .post-title, .adjacent small { font-family: system-ui, sans-serif; }
+.cards, .prose, .post-title, .adjacent small { font-family: var(--sans); }
 h1 + .cards { margin-top: 1.5rem; }
 .cards li {
   display: grid;
@@ -213,6 +252,9 @@ pre {
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  #menu-btn svg, #theme-btn svg { transition: transform .18s; }
+  #top { transition: opacity .5s, translate .5s, visibility .5s; }
+  #top:not(.visible) { opacity: 0; translate: 0 3.5rem; }
   @view-transition { navigation: auto; }
 }
 
@@ -235,13 +277,26 @@ pre {
 }
 
 @media (max-width: 39.999rem) {
-  header { flex-wrap: wrap; gap: 1rem; padding: 1rem 0; }
+  header { display: grid; grid-template: max-content 1fr / auto auto; gap: 1rem; padding: 1rem 0; }
+  header:has(#menu-btn[aria-expanded="false"]) { grid-template-rows: max-content 0fr; row-gap: 0; }
   .brand { font-size: 1.25rem; line-height: 2rem; }
-  #menu-btn { display: flex; padding: .5rem; }
-  #menu-btn[aria-expanded="false"] + #menu, #progress { display: none; }
-  #menu { width: 100%; flex-direction: column; gap: .5rem; }
+  #menu-btn { display: grid; padding: .5rem; }
+  #menu-btn[aria-expanded="false"] + #menu { visibility: hidden; opacity: 0; }
+  #menu {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    overflow: hidden;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  #menu > * { flex: none; }
   #menu a { padding: .75rem 1rem; }
   #theme-btn { width: 3rem; height: 3rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    header { transition: grid-template-rows .2s, row-gap .2s; }
+    #menu { transition: opacity .2s, visibility .2s; }
+  }
+  #progress { display: none; }
   h1, .not-found p { font-size: 1.5rem; line-height: 2rem; }
   .cards li { grid-template-columns: 1fr; }
   .cards .date { margin-top: .25rem; }
