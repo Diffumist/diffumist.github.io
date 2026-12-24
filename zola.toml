@@ -1,0 +1,20 @@
+base_url = "https://diffumist.me"
+title = "/proc/self"
+description = "My own #urandom."
+author = "Diffumist"
+default_language = "zh"
+output_dir = "dist"
+generate_feeds = true
+exclude_paginated_pages_in_sitemap = "all"
+feed_filenames = ["rss.xml"]
+taxonomies = [{ name = "tags", paginate_by = 4 }]
+
+[slugify]
+anchors = "safe"
+
+[markdown]
+insert_anchor_links = "right"
+
+[markdown.highlighting]
+light_theme = "min-light"
+dark_theme = "material-theme-darker"

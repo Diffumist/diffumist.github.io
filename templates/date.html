@@ -1,0 +1,8 @@
+<div class="date">
+  {% set published = post.date %}
+  {% if post.updated and post.updated > post.date %}
+    Updated:
+    {% set published = post.updated %}
+  {% endif %}
+  <time datetime="{{ published }}">{{ published | date(format="%Y-%m-%d", timezone="Asia/Shanghai") }}</time>
+</div>

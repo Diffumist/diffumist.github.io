@@ -1,0 +1,9 @@
+<ul class="cards">
+  {% for post in posts %}
+  <li>
+    <h2 style="view-transition-name: post-{{ post.slug }}"><a href="{{ post.path }}">{{ post.title }}</a></h2>
+    {% include "date.html" %}
+    <p>{{ post.description }}</p>
+  </li>
+  {% endfor %}
+</ul>

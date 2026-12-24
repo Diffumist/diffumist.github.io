@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+  {% set section = get_section(path="posts/_index.md") %}
+  {% set posts = section.pages %}
+  {% include "cards.html" %}
+{% endblock %}

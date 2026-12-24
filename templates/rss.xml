@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{{ config.title }}</title>
+    <description>{{ config.description }}</description>
+    <link>{{ config.base_url }}/</link>
+    {% set section = get_section(path="posts/_index.md") %}
+    {% for page in section.pages %}
+    <item>
+      <title>{{ page.title }}</title>
+      <link>{{ page.permalink }}</link>
+      <guid isPermaLink="false">{{ page.extra.guid | default(value=page.permalink) }}</guid>
+      <description>{{ page.description }}</description>
+      {% set published = page.date %}
+      {% if page.updated %}{% set published = page.updated %}{% endif %}
+      <pubDate>{{ published | date(format="%a, %d %b %Y %T GMT", timezone="UTC") }}</pubDate>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

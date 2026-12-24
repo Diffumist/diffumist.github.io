@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block metadata %}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.date }}">
+  {% if page.updated %}<meta property="article:modified_time" content="{{ page.updated }}">{% endif %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ page.title | json_encode | safe }},
+      "datePublished": "{{ page.date }}",
+      {% if page.updated %}"dateModified": "{{ page.updated }}",{% endif %}
+      "author": {"@type": "Person", "name": {{ config.author | json_encode | safe }}, "url": "{{ config.base_url | safe }}/"}
+    }
+  </script>
+{% endblock %}
+{% block content %}
+  <div id="progress"></div>
+  <h1 class="post-title" style="view-transition-name: post-{{ page.slug }}">{{ page.title }}</h1>
+  {% set post = page %}
+  {% include "date.html" %}
+  <article id="article" class="prose">{{ page.content | safe }}</article>
+  <hr>
+  <button id="top" aria-label="Back to top">{% include "icons/IconArrowNarrowUp.html" %}<span>Back to top</span></button>
+  <ul class="tags">
+    {% for tag in page.taxonomies.tags %}
+    <li><a href="{{ get_taxonomy_url(kind='tags', term=tag) }}">{% include "icons/IconHash.html" %}{{ tag }}</a></li>
+    {% endfor %}
+  </ul>
+  <hr>
+  <nav class="adjacent" aria-label="Posts">
+    {% if page.lower %}
+    <a rel="prev" href="{{ page.lower.path }}">
+      {% include "icons/IconArrowLeft.html" %}
+      <span>Previous Post<small>{{ page.lower.title }}</small></span>
+    </a>
+    {% endif %}
+    {% if page.higher %}
+    <a rel="next" href="{{ page.higher.path }}">
+      <span>Next Post<small>{{ page.higher.title }}</small></span>
+      {% include "icons/IconArrowRight.html" %}
+    </a>
+    {% endif %}
+  </nav>
+{% endblock %}

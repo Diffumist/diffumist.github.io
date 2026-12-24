@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a> » <a href="/tags/">Tags</a> » {{ term.slug }}
+    {% if paginator.current_index > 1 %}(page {{ paginator.current_index }}){% endif %}
+  </nav>
+  <h1>Tag: {{ term.name }}</h1>
+  {% set section = get_section(path="posts/_index.md") %}
+  {% set tagged = [post for post in section.pages if term.name in post.taxonomies.tags] %}
+  {% set start = (paginator.current_index - 1) * paginator.paginate_by %}
+  {% set posts = tagged[start:start + paginator.paginate_by] %}
+  {% include "cards.html" %}
+  {% if paginator.number_pagers > 1 %}
+  <nav class="pagination" aria-label="Pagination">
+    {% if paginator.previous %}<a href="{{ paginator.previous }}">{% include "icons/IconArrowLeft.html" %}Prev</a>{% endif %}
+    {{ paginator.current_index }} / {{ paginator.number_pagers }}
+    {% if paginator.next %}<a href="{{ paginator.next }}">Next{% include "icons/IconArrowRight.html" %}</a>{% endif %}
+  </nav>
+  {% endif %}
+{% endblock %}

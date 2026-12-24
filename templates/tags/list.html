@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> » Tags</nav>
+  <h1>Tags</h1>
+  <ul class="tags">
+    {% for tag in terms %}
+    <li><a href="{{ tag.path }}">{% include "icons/IconHash.html" %}{{ tag.name }}</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}
