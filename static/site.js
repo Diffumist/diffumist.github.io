@@ -23,6 +23,29 @@ menuButton.addEventListener("click", () => {
   menuButton.ariaLabel = open ? "Open menu" : "Close menu";
 });
 
+const prose = document.querySelector("tiqian-prose");
+if (prose) {
+  let timer;
+  const reveal = () => {
+    clearTimeout(timer);
+    delete root.dataset.prose;
+  };
+  const armFallback = () => {
+    if (!root.dataset.prose || timer) return;
+    timer = setTimeout(reveal, 800);
+  };
+  if (prose.querySelector("[data-tq-rendered]")) {
+    reveal();
+  }
+  if (root.dataset.prose) {
+    prose.addEventListener("tiqian:ready", reveal, { once: true });
+    if (document.hidden) {
+      document.addEventListener("visibilitychange", armFallback, { once: true });
+    }
+    if (!document.hidden) armFallback();
+  }
+}
+
 const topButton = document.querySelector("#top");
 if (topButton) {
   const progress = document.querySelector("#progress");

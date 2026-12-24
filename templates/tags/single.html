@@ -1,9 +1,5 @@
 {% extends "base.html" %}
 {% block content %}
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="/">Home</a> » <a href="/tags/">Tags</a> » {{ term.slug }}
-    {% if paginator.current_index > 1 %}(page {{ paginator.current_index }}){% endif %}
-  </nav>
   <h1>Tag: {{ term.name }}</h1>
   {% set section = get_section(path="posts/_index.md") %}
   {% set tagged = [post for post in section.pages if term.name in post.taxonomies.tags] %}

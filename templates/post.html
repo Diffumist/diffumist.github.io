@@ -14,12 +14,17 @@
     }
   </script>
 {% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="/tiqian/styles.css">
+  <script>document.documentElement.dataset.prose = "pending";</script>
+  <script type="module" src="/tiqian/tiqian.js"></script>
+{% endblock %}
 {% block content %}
   <div id="progress"></div>
   <h1 class="post-title" style="view-transition-name: post-{{ page.slug }}">{{ page.title }}</h1>
   {% set post = page %}
   {% include "date.html" %}
-  <article id="article" class="prose">{{ page.content | safe }}</article>
+  <article id="article" class="prose"><tiqian-prose>{{ page.content | safe }}</tiqian-prose></article>
   <hr>
   <button id="top" aria-label="Back to top">{% include "icons/IconArrowNarrowUp.html" %}<span>Back to top</span></button>
   <ul class="tags">
