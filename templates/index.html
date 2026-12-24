@@ -1,4 +1,8 @@
 {% extends "base.html" %}
+{% block head %}
+  <link rel="prefetch" href="/tiqian/styles.css" as="style">
+  <link rel="prefetch" href="/tiqian/tiqian.js" as="script" crossorigin>
+{% endblock %}
 {% block content %}
   {% set section = get_section(path="posts/_index.md") %}
   {% set posts = section.pages %}

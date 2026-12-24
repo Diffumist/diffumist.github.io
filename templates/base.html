@@ -1,15 +1,15 @@
-{% set title = config.title %}
-{% set description = config.description %}
-{% if page is defined %}
-  {% set title = page.title ~ " | " ~ config.title %}
-  {% set description = page.description %}
-{% elif term is defined %}
-  {% set title = "Tag: " ~ term.name ~ " | " ~ config.title %}
-{% elif taxonomy is defined %}
-  {% set title = "Tags | " ~ config.title %}
-{% elif current_url is not defined %}
-  {% set title = "404 Not Found | " ~ config.title %}
-{% endif %}
+{%- set title = config.title -%}
+{%- set description = config.description -%}
+{%- if page is defined -%}
+  {%- set title = page.title ~ " | " ~ config.title -%}
+  {%- set description = page.description -%}
+{%- elif term is defined -%}
+  {%- set title = "Tag: " ~ term.name ~ " | " ~ config.title -%}
+{%- elif taxonomy is defined -%}
+  {%- set title = "Tags | " ~ config.title -%}
+{%- elif current_url is not defined -%}
+  {%- set title = "404 Not Found | " ~ config.title -%}
+{%- endif -%}
 <!doctype html>
 <html lang="{{ lang }}">
 <head>
@@ -18,7 +18,7 @@
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   <meta name="author" content="{{ config.author }}">
-  <meta name="theme-color">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:site_name" content="{{ config.title }}">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ description }}">
@@ -37,15 +37,17 @@
   <link rel="sitemap" href="/sitemap.xml">
   <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path='rss.xml') }}">
   <script>
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+    (() => {
+      const theme = localStorage.getItem("theme") || "auto";
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === "dark" || (theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.querySelector('meta[name="theme-color"]').content = dark ? "#1f1f1f" : "#ffffff";
+    })();
   </script>
   <link rel="stylesheet" href="/style.css">
   <link rel="preload" href="/fonts/google-sans-code.woff2" as="font" type="font/woff2" crossorigin>
-  {% block head %}
-  <link rel="prefetch" href="/tiqian/styles.css" as="style">
-  <link rel="prefetch" href="/tiqian/tiqian.js" as="script">
-  {% endblock %}
   <script src="/site.js" defer></script>
+  {% block head %}{% endblock %}
   <script type="speculationrules">
     {
       "prerender": [{
@@ -59,13 +61,13 @@
   <a class="skip" href="#main-content">Skip to content</a>
   <header>
     <a class="brand" href="/">/proc/self</a>
-    <button id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       {% include "icons/IconMenuDeep.html" %}{% include "icons/IconX.html" %}
     </button>
     <nav id="menu" aria-label="Main">
-      <a href="/tags/"{% if taxonomy is defined %} aria-current="location"{% endif %}>/tags</a>
+      <a href="/tags/"{% if taxonomy is defined %} aria-current="{% if term is defined %}location{% else %}page{% endif %}"{% endif %}>/tags</a>
       <a href="/about/"{% if current_path is defined and current_path == "/about/" %} aria-current="page"{% endif %}>/about</a>
-      <button id="theme-btn" aria-label="Toggle theme" title="Toggle theme">
+      <button id="theme-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
         {% include "icons/IconAutoTheme.html" %}
         {% include "icons/IconSunHigh.html" %}
         {% include "icons/IconMoon.html" %}

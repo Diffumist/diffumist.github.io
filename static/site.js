@@ -26,18 +26,21 @@ menuButton.addEventListener("click", () => {
 const topButton = document.querySelector("#top");
 if (topButton) {
   const progress = document.querySelector("#progress");
+  const fallbackProgress = !CSS.supports("animation-timeline", "scroll()");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
   function updateProgress() {
     const total = root.scrollHeight - root.clientHeight;
-    const read = total ? root.scrollTop / total : 0;
-    progress.style.width = `${read * 100}%`;
-    topButton.style.setProperty("--read", progress.style.width);
+    const read = total ? Math.min(1, Math.max(0, root.scrollTop / total)) : 0;
+    if (fallbackProgress && !reducedMotion.matches) progress.style.transform = `scaleX(${read})`;
+    topButton.style.setProperty("--read", `${read * 100}%`);
     topButton.classList.toggle("visible", read > 0.3);
   }
 
   topButton.addEventListener("click", () => window.scrollTo(0, 0));
-  window.addEventListener("scroll", updateProgress);
+  window.addEventListener("scroll", updateProgress, { passive: true });
   window.addEventListener("resize", updateProgress);
+  document.addEventListener("tiqian:ready", updateProgress, { once: true });
   updateProgress();
 }
 
@@ -49,16 +52,19 @@ for (const pre of document.querySelectorAll("pre")) {
   const wrapper = document.createElement("div");
   wrapper.className = "code";
   const button = document.createElement("button");
+  button.type = "button";
   button.ariaLabel = "Copy code";
   button.innerHTML = copyIcon;
   pre.tabIndex = 0;
   pre.replaceWith(wrapper);
   wrapper.append(pre, button);
+  let resetTimer;
   button.addEventListener("click", async () => {
     await navigator.clipboard.writeText(pre.textContent);
     button.ariaLabel = "Copied";
     button.textContent = "✓";
-    setTimeout(() => {
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
       button.ariaLabel = "Copy code";
       button.innerHTML = copyIcon;
     }, 700);

@@ -22,7 +22,12 @@
       root.dataset.prose = "pending";
       let timer;
       const reveal = () => {
+        if (!root.dataset.prose) return;
         clearTimeout(timer);
+        if (document.hidden) {
+          delete root.dataset.prose;
+          return;
+        }
         requestAnimationFrame(() => delete root.dataset.prose);
       };
       const arm = () => {
@@ -30,6 +35,7 @@
         timer = setTimeout(reveal, 1500);
       };
       document.addEventListener("tiqian:ready", reveal, { once: true });
+      document.addEventListener("tiqian:error", reveal, { once: true });
       if (document.hidden) document.addEventListener("visibilitychange", arm, { once: true });
       if (!document.hidden) arm();
     })();
@@ -43,23 +49,25 @@
   {% include "date.html" %}
   <article id="article" class="prose"><tiqian-prose>{{ page.content | safe }}</tiqian-prose></article>
   <hr>
-  <button id="top" aria-label="Back to top">{% include "icons/IconArrowNarrowUp.html" %}<span>Back to top</span></button>
+  <button id="top" type="button" aria-label="Back to top">{% include "icons/IconArrowNarrowUp.html" %}<span>Back to top</span></button>
+  {% if page.taxonomies.tags %}
   <ul class="tags">
     {% for tag in page.taxonomies.tags %}
     <li><a href="{{ get_taxonomy_url(kind='tags', term=tag) }}">{% include "icons/IconHash.html" %}{{ tag }}</a></li>
     {% endfor %}
   </ul>
   <hr>
+  {% endif %}
   <nav class="adjacent" aria-label="Posts">
-    {% if page.lower %}
-    <a rel="prev" href="{{ page.lower.path }}">
+    {% if page.higher %}
+    <a rel="prev" href="{{ page.higher.path }}">
       {% include "icons/IconArrowLeft.html" %}
-      <span>Previous Post<small>{{ page.lower.title }}</small></span>
+      <span>Previous Post<small>{{ page.higher.title }}</small></span>
     </a>
     {% endif %}
-    {% if page.higher %}
-    <a rel="next" href="{{ page.higher.path }}">
-      <span>Next Post<small>{{ page.higher.title }}</small></span>
+    {% if page.lower %}
+    <a rel="next" href="{{ page.lower.path }}">
+      <span>Next Post<small>{{ page.lower.title }}</small></span>
       {% include "icons/IconArrowRight.html" %}
     </a>
     {% endif %}

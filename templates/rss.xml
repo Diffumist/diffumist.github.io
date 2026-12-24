@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>{{ config.title }}</title>
     <description>{{ config.description }}</description>
     <link>{{ config.base_url }}/</link>
+    <atom:link href="{{ get_url(path='rss.xml') }}" rel="self" type="application/rss+xml"/>
     {% set section = get_section(path="posts/_index.md") %}
     {% for page in section.pages %}
     <item>
@@ -11,8 +12,9 @@
       <link>{{ page.permalink }}</link>
       <guid isPermaLink="false">{{ page.extra.guid | default(value=page.permalink) }}</guid>
       <description>{{ page.description }}</description>
+      <content:encoded><![CDATA[{{ page.content | replace(from="]]>", to="]]]]><![CDATA[>") | safe }}]]></content:encoded>
       {% set published = page.date %}
-      {% if page.updated %}{% set published = page.updated %}{% endif %}
+      {% if page.updated and page.updated > page.date %}{% set published = page.updated %}{% endif %}
       <pubDate>{{ published | date(format="%a, %d %b %Y %T GMT", timezone="UTC") }}</pubDate>
     </item>
     {% endfor %}
